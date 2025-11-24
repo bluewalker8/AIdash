@@ -1,0 +1,59 @@
+# ============================================
+# .dockerignore - Exclude files from Docker build context
+# ============================================
+# This reduces build time and image size
+
+# Node modules (will be installed via npm ci)
+node_modules
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# Build output (will be generated during build)
+# dist - COMMENTED OUT: We pre-build dist locally and need it in the container
+build
+.next
+
+# Environment files (use Cloud Run env vars instead)
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+
+# Git files
+.git
+.gitignore
+.github
+
+# IDE and editor files
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Documentation
+README.md
+docs
+
+# Test files
+test
+tests
+**/*.test.js
+**/*.test.ts
+**/*.spec.js
+**/*.spec.ts
+coverage
+
+# CI/CD
+.gitlab-ci.yml
+.travis.yml
+.circleci
+
+# Other
+*.log
+.cache
+tmp
+temp
